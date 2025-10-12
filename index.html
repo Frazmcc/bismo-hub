@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BiSmo App Hub</title>
+  <meta name="description" content="A clean, fast homepage that links to BiSmo work and personal apps." />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%230ea5e9'/%3E%3Cstop offset='1' stop-color='%2364d3a6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect rx='12' width='64' height='64' fill='url(%23g)'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-size='38' font-family='Segoe UI, Roboto, Arial' fill='white'%3EB%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root{
+      --bg: #0b1020;         /* deep navy */
+      --panel: #11162a;      /* slightly lighter */
+      --ink: #e6e8f0;
+      --muted: #a9b0c1;
+      --brandA: #0ea5e9;     /* cyan */
+      --brandB: #22c55e;     /* green */
+      --ring: 0 0 0 3px rgb(34 197 94 / .35);
+      --radius: 18px;
+      --shadow: 0 10px 30px rgb(0 0 0 / .4);
+      --card: linear-gradient(180deg, rgb(17 22 42 / .9), rgb(16 24 48 / .7));
+      --cardHover: linear-gradient(180deg, rgb(22 30 60 / 1), rgb(12 20 44 / .9));
+    }
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg:#f6f7fb; --panel:#ffffff; --ink:#0f172a; --muted:#475569;
+        --shadow: 0 10px 25px rgb(2 6 23 / .08);
+        --card: linear-gradient(180deg, #ffffff 0%, #f7fafc 100%);
+        --cardHover: linear-gradient(180deg, #ffffff 0%, #eef2f7 100%);
+      }
+    }
+    *{ box-sizing: border-box }
+    html,body{ height:100% }
+    body{
+      margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, Inter, "Noto Sans", "Helvetica Neue", "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 600px at 10% -10%, rgb(14 165 233 / .15), transparent 35%),
+                  radial-gradient(1000px 500px at 120% 10%, rgb(34 197 94 / .15), transparent 40%),
+                  var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    }
+    .wrap{ max-width:1100px; margin:0 auto; padding:32px 20px 60px }
+    header{ display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:26px }
+    .title{ display:flex; align-items:center; gap:14px }
+    .logo{
+      width:42px; height:42px; border-radius:12px; background:
+        conic-gradient(from 180deg at 50% 50%, var(--brandA), var(--brandB));
+      box-shadow: var(--shadow);
+    }
+    h1{ font-size: clamp(20px, 2.6vw, 34px); line-height:1.1; margin:0 }
+    .sub{ margin: 6px 0 0; color: var(--muted); font-size:14px }
+    .mode{ display:flex; align-items:center; gap:10px }
+    button.toggle{
+      appearance:none; border:0; background: var(--panel); color:var(--ink);
+      padding:10px 12px; border-radius:12px; cursor:pointer; box-shadow: var(--shadow);
+      display:inline-flex; align-items:center; gap:8px; font-weight:600
+    }
+    .grid{ display:grid; grid-template-columns: repeat(12, 1fr); gap:18px }
+    section{ margin-top:28px }
+    h2{ font-size: clamp(16px,1.8vw,22px); margin: 0 0 14px; letter-spacing:.2px }
+    .cards{ display:grid; grid-template-columns: repeat(auto-fill,minmax(240px,1fr)); gap:18px }
+    .card{
+      position:relative; border-radius: var(--radius); background: var(--card);
+      padding:18px; box-shadow: var(--shadow); overflow:hidden; isolation:isolate;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+    .card:focus-within, .card:focus, .card:hover{ transform: translateY(-3px); background: var(--cardHover) }
+    .card a{
+      position: absolute; inset:0; outline:none; border-radius:inherit;
+    }
+    .card a:focus-visible{ box-shadow: var(--ring) }
+    .badge{ display:inline-flex; gap:6px; align-items:center; font-size:12px; color:var(--muted) }
+    .name{ font-size:18px; font-weight:700; margin:10px 0 6px }
+    .desc{ font-size:14px; color: var(--muted) }
+    .art{ width:100%; height:140px; display:grid; place-items:center; margin-top:8px }
+    .art svg{ width:92%; height:92% }
+    footer{ margin-top:34px; color:var(--muted); font-size:13px }
+    .kbd{ display:inline-block; padding:1px 6px; border-radius:6px; background: rgb(148 163 184 / .15); border:1px solid rgb(148 163 184 / .35); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size:12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="title">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>BiSmo App Hub</h1>
+          <p class="sub">One page to reach your Work and Personal tools.</p>
+        </div>
+      </div>
+      <div class="mode">
+        <button class="toggle" id="modeToggle" aria-pressed="false" title="Toggle theme">🌓 Theme</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="work">
+        <h2>Work</h2>
+        <div class="cards" id="workCards" role="list"></div>
+      </section>
+      <section id="personal">
+        <h2>Personal</h2>
+        <div class="cards" id="personalCards" role="list"></div>
+      </section>
+    </main>
+
+    <footer>
+      Tip: Press <span class="kbd">/</span> to filter. Add more apps by editing the <span class="kbd">apps</span> array in the source.
+    </footer>
+  </div>
+
+  <script>
+    // --- Configuration: add/edit apps here ---
+    const apps = [
+      // Work
+      { group: 'Work', name: 'SNMP Tools', url: 'https://snmp.bismo.me', 
+        desc: 'SNMP utilities and monitoring helpers.', svg: svgSNMP },
+
+      // Personal
+      { group: 'Personal', name: 'G-code Dimensioner', url: 'https://gcode-dimensioner.bismo.me',
+        desc: 'Measure and visualise G-code dimensions.', svg: svgGCode },
+      { group: 'Personal', name: 'Scale Converter', url: 'https://scale-converter.bismo.me',
+        desc: 'Convert between model scales in a click.', svg: svgScale },
+      { group: 'Personal', name: 'Recipes', url: 'https://recipes.bismo.me',
+        desc: 'Your recipe box with nutrition lookups.', svg: svgRecipes },
+    ];
+
+    // --- Render ---
+    const workMount = document.getElementById('workCards');
+    const personalMount = document.getElementById('personalCards');
+
+    for(const app of apps){
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.setAttribute('role','listitem');
+      card.innerHTML = `
+        <div class="badge" aria-hidden="true">
+          <span>🔗</span><span>${new URL(app.url).host}</span>
+        </div>
+        <div class="name">${app.name}</div>
+        <div class="desc">${app.desc}</div>
+        <div class="art">${app.svg()}</div>
+        <a href="${app.url}" target="_blank" rel="noopener" aria-label="Open ${app.name}"></a>
+      `;
+      (app.group === 'Work' ? workMount : personalMount).appendChild(card);
+    }
+
+    // --- Simple theme toggle (persists to localStorage) ---
+    const toggle = document.getElementById('modeToggle');
+    const key = 'bismo-theme';
+    const applyTheme = (t) => {
+      document.documentElement.style.colorScheme = t; 
+      toggle.setAttribute('aria-pressed', t === 'dark');
+    };
+    const stored = localStorage.getItem(key);
+    if(stored) applyTheme(stored);
+    toggle.addEventListener('click', ()=>{
+      const current = getComputedStyle(document.documentElement).colorScheme; // light or dark
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next); localStorage.setItem(key, next);
+    });
+
+    // --- Quick filter (press / to focus, type to filter) ---
+    const filterInput = document.createElement('input');
+    filterInput.placeholder = 'Filter apps…';
+    Object.assign(filterInput.style, {
+      width:'100%', padding:'12px 14px', borderRadius:'12px', border:'1px solid rgb(148 163 184 / .35)',
+      background:'var(--panel)', color:'var(--ink)', boxShadow:'var(--shadow)', marginBottom:'16px'
+    });
+    const insertFilter = (section) => section.insertBefore(filterInput, section.children[1]);
+    insertFilter(document.getElementById('personal'));
+
+    filterInput.addEventListener('input', () => {
+      const q = filterInput.value.toLowerCase();
+      for(const card of document.querySelectorAll('.card')){
+        const text = card.querySelector('.name').textContent + ' ' + card.querySelector('.desc').textContent;
+        card.style.display = text.toLowerCase().includes(q) ? '' : 'none';
+      }
+    });
+    window.addEventListener('keydown', (e)=>{ if(e.key === '/' && document.activeElement !== filterInput){ e.preventDefault(); filterInput.focus(); } });
+
+    // --- SVGs ---
+    function svgSNMP(){
+      return `
+      <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SNMP network">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="${getCS('--brandA')}"/>
+            <stop offset="1" stop-color="${getCS('--brandB')}"/>
+          </linearGradient>
+        </defs>
+        <g fill="none" stroke="url(#g1)" stroke-width="3" stroke-linecap="round">
+          <path d="M30 90 C 60 70, 140 70, 170 90" opacity=".5"/>
+          <path d="M30 30 C 70 55, 130 55, 170 30" opacity=".35"/>
+          <path d="M50 60 L100 30 L150 60 L100 90 Z" opacity=".7"/>
+        </g>
+        <g fill="none" stroke="white" stroke-opacity=".9" stroke-width="2">
+          <circle cx="50" cy="60" r="12"/>
+          <circle cx="100" cy="30" r="12"/>
+          <circle cx="150" cy="60" r="12"/>
+          <circle cx="100" cy="90" r="12"/>
+        </g>
+        <g fill="white" fill-opacity=".9">
+          <circle cx="50" cy="60" r="4"/><circle cx="100" cy="30" r="4"/>
+          <circle cx="150" cy="60" r="4"/><circle cx="100" cy="90" r="4"/>
+        </g>
+      </svg>`;
+    }
+    function svgGCode(){
+      return `
+      <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="G-code calipers">
+        <defs>
+          <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="${getCS('--brandA')}"/>
+            <stop offset="1" stop-color="${getCS('--brandB')}"/>
+          </linearGradient>
+        </defs>
+        <rect x="20" y="52" width="160" height="16" rx="8" fill="url(#g2)" opacity=".35"/>
+        <g stroke="white" stroke-width="3" fill="none" stroke-linecap="round">
+          <path d="M40 40 h60 v40 h-60"/>
+          <path d="M60 40 v-16 h20 v16"/>
+          <path d="M100 40 h60"/>
+          <path d="M120 36 v48" opacity=".7"/>
+        </g>
+        <text x="140" y="75" fill="white" font-size="20" font-weight="700" font-family="ui-sans-serif, Segoe UI, Roboto">G</text>
+      </svg>`;
+    }
+    function svgScale(){
+      return `
+      <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ruler">
+        <defs>
+          <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="${getCS('--brandA')}"/>
+            <stop offset="1" stop-color="${getCS('--brandB')}"/>
+          </linearGradient>
+        </defs>
+        <rect x="30" y="35" width="140" height="50" rx="10" fill="url(#g3)" opacity=".35"/>
+        <g stroke="white" stroke-width="3" stroke-linecap="round">
+          ${Array.from({length:11}).map((_,i)=>`<path d="M${40+i*12} 35 v ${i%2===0?16:10}"/>`).join('')}
+        </g>
+      </svg>`;
+    }
+    function svgRecipes(){
+      return `
+      <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chef hat">
+        <defs>
+          <linearGradient id="g4" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="${getCS('--brandA')}"/>
+            <stop offset="1" stop-color="${getCS('--brandB')}"/>
+          </linearGradient>
+        </defs>
+        <path d="M60 80 h80 v10 a8 8 0 0 1 -8 8 h-64 a8 8 0 0 1 -8 -8 z" fill="url(#g4)" opacity=".35"/>
+        <path d="M60 80 v-18 a18 18 0 0 1 10 -16 a18 18 0 0 1 24 -12 a18 18 0 0 1 24 12 a18 18 0 0 1 10 16 v18z" fill="none" stroke="white" stroke-width="3"/>
+        <g stroke="white" stroke-width="3" stroke-linecap="round">
+          <path d="M75 80 v-14"/><path d="M100 80 v-16"/><path d="M125 80 v-14"/>
+        </g>
+        <g stroke="white" stroke-width="3" stroke-linecap="round">
+          <path d="M150 36 l10 10"/><path d="M160 36 l-10 10"/>
+        </g>
+      </svg>`;
+    }
+    function getCS(name){
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || '#0ea5e9';
+    }
+  </script>
+</body>
+</html>
